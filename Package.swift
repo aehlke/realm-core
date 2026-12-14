@@ -15,7 +15,7 @@ var cxxSettings: [CXXSetting] = [
     .define("REALM_INSTALL_LIBEXECDIR", to: ""),
     .define("REALM_ENABLE_ASSERTIONS", to: "1"),
     .define("REALM_ENABLE_ENCRYPTION", to: "1"),
-    .define("REALM_ENABLE_GEOSPATIAL", to: "1"),
+    .define("REALM_ENABLE_GEOSPATIAL", to: "0"),
 
     .define("REALM_VERSION_MAJOR", to: String(versionCompontents[0])),
     .define("REALM_VERSION_MINOR", to: String(versionCompontents[1])),
@@ -339,28 +339,15 @@ let package = Package(
             publicHeadersPath: "."
         ),
         .target(
-            name: "s2geometry",
-            path: "src/external/s2",
-            exclude: [
-                "s2cellunion.cc",
-                "s2regioncoverer.cc",
-                "s2regionintersection.cc",
-                "s2regionunion.cc"
-            ],
-            publicHeadersPath: ".",
-            cxxSettings: ([
-                .headerSearchPath(".."),
-                .headerSearchPath("../.."),
-            ] + cxxSettings) as [CXXSetting]),
-        .target(
             name: "RealmCore",
-            dependencies: ["Bid", "s2geometry"],
+            dependencies: ["Bid"],
             path: "src",
             exclude: ([
                 "CMakeLists.txt",
                 "external",
                 "realm/CMakeLists.txt",
                 "realm/exec",
+                "realm/geospatial.cpp",
                 "realm/object-store/CMakeLists.txt",
                 "realm/object-store/c_api",
                 "realm/object-store/impl/epoll",
